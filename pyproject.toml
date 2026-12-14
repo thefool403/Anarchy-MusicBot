@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anarchy-musicbot"
+dynamic = ["version"]
+description = "A music bot for Anarchy live voice rooms: search, queue and play songs from chat commands."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["anarchy", "music", "bot", "voice", "live-room"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: AsyncIO",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Sound/Audio :: Players",
+    "Typing :: Typed",
+]
+dependencies = [
+    "AnarchyBots[live,ngrok,cli]>=0.3.2,<0.4",
+    "yt-dlp[default]>=2025.1.1",
+]
+
+[project.scripts]
+anarchy-musicbot = "anarchy_musicbot.cli:main"
+
+[project.urls]
+"Anarchy Bot API" = "https://api.anarchyapps.org/developers/bots"
+"SDK (AnarchyBots)" = "https://pypi.org/project/AnarchyBots/"
+"Source (AnarchyBots on GitHub)" = "https://github.com/thefool403/AnarchyBots"
+Discord = "https://discord.gg/MMsv3MesK"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "build>=1.2",
+    "twine>=5",
+]
+
+[tool.hatch.version]
+path = "anarchy_musicbot/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["anarchy_musicbot"]
+
+[tool.hatch.build.targets.sdist]
+include = ["anarchy_musicbot", "docs", "tests", "main.py", "requirements.txt", "README.md", "PLAN.md", "LICENSE", ".env.example", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["anarchy_musicbot", "main.py"]
+
+[[tool.mypy.overrides]]
+module = ["yt_dlp", "yt_dlp.*"]
+ignore_missing_imports = true

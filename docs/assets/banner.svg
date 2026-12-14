@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Anarchy MusicBot</title>
+  <desc id="desc">A music bot for Anarchy live voice rooms. Search and queue songs from chat commands. Open source, built with the AnarchyBots library.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#2b1a63"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="accent2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="20" fill="url(#bg)"/>
+  <circle cx="1090" cy="40" r="150" fill="#8b5cf6" opacity="0.10"/>
+  <circle cx="640" cy="320" r="170" fill="#22d3ee" opacity="0.07"/>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="64" y="118" font-size="64" font-weight="700" fill="#ffffff">Anarchy MusicBot</text>
+    <rect x="66" y="140" width="150" height="6" rx="3" fill="url(#accent)"/>
+    <text x="64" y="192" font-size="26" fill="#c7d2fe">Live room music  ·  YouTube  ·  DJ controls</text>
+    <text x="64" y="240" font-size="20" fill="#94a3b8">Open source, built with the AnarchyBots library</text>
+  </g>
+
+  <!-- music emblem: equalizer bars around a play button -->
+  <g transform="translate(860 40)">
+    <g fill="url(#accent2)">
+      <rect x="0" y="100" width="16" height="60" rx="8"/>
+      <rect x="26" y="70" width="16" height="120" rx="8"/>
+      <rect x="52" y="40" width="16" height="180" rx="8" opacity="0.55"/>
+      <rect x="236" y="40" width="16" height="180" rx="8" opacity="0.55"/>
+      <rect x="262" y="70" width="16" height="120" rx="8"/>
+      <rect x="288" y="100" width="16" height="60" rx="8"/>
+    </g>
+    <circle cx="152" cy="130" r="82" fill="#ffffff" fill-opacity="0.07" stroke="url(#accent2)" stroke-width="8"/>
+    <path d="M132 92 L132 168 L196 130 Z" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+</svg>
